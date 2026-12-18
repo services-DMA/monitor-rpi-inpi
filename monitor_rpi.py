@@ -146,16 +146,18 @@ import os
 import requests
 
 webhook_url = os.environ.get("SHEETS_WEBHOOK_URL")
-if webhook_url:
-    resp = requests.post(
-        webhook_url,
-        json={
-            "rpi": rpi_numero,  # ou a variável da edição processada
-            "to": os.environ.get("EMAIL_TO", "fernando@digitalmediaacademy.org"),
-            "cc": os.environ.get("EMAIL_CC", "anudelman@digitalmediaacademy.org"),
-        },
-        timeout=30,
-    )
+email_to = os.environ.get("EMAIL_TO")
+email_cc = os.environ.get("EMAIL_CC", "")
+
+if webhook_url and email_to:
+    payload = {
+        "rpi": "ultima",
+        "to": email_to,
+    }
+    if email_cc:
+        payload["cc"] = email_cc
+
+    resp = requests.post(webhook_url, json=payload, timeout=30)
     resp.raise_for_status()
 
 print(f"Concluído: {codigo_rpi} | Próprias: {qtd_proprias} | Ofensores: {qtd_ofensores}")
