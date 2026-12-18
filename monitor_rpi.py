@@ -78,10 +78,23 @@ url_zip = links[0]
 codigo_rpi = url_zip.split("/")[-1].replace(".zip", "")
 data_consulta = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-resp_zip = requests.get(url_zip, headers=headers, timeout=60)
-resp_zip.raise_for_status()
+import time
 
-with zipfile.ZipFile(io.BytesIO(resp_zip.content)) as z:
+conteudo_zip = None
+for tentativa in range(1, 5):
+    try:
+        print(f"   Tentativa {tentativa}/4 de download...")
+        with requests.get(url_zip, headers=headers, timeout=120, stream=True) as r:
+            r.raise_for_status()
+            conteudo_zip = r.content
+        break
+    except (requests.exceptions.ChunkedEncodingError, requests.exceptions.RequestException) as e:
+        print(f"   Conexão interrompida ({e}). Tentando novamente em 10s...")
+        if tentativa == 4:
+            raise
+        time.sleep(10)
+
+with zipfile.ZipFile(io.BytesIO(conteudo_zip)) as z:
     arquivo_xml = [f for f in z.namelist() if f.lower().endswith(".xml")][0]
     z.extract(arquivo_xml, ".")
 
