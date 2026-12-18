@@ -1,0 +1,27 @@
+name: Monitorar RPI INPI
+
+on:
+  schedule:
+    # Toda quarta-feira às 12:00 UTC (09:00 horário de Brasília)
+    - cron: '0 12 * * 3'
+  workflow_dispatch: # Permite rodar manualmente para testar
+
+jobs:
+  executar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar código do repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Instalar dependências
+        run: pip install -r requirements.txt
+
+      - name: Rodar verificação da RPI
+        env:
+          GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+        run: python monitor_rpi.py
