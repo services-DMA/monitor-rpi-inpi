@@ -25,3 +25,9 @@ jobs:
         env:
           GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
         run: python monitor_rpi.py
+
+env:
+  GOOGLE_CREDENTIALS: ${{ secrets.GOOGLE_CREDENTIALS }}
+  SHEETS_WEBHOOK_URL: ${{ secrets.SHEETS_WEBHOOK_URL }}
+  EMAIL_TO: ${{ secrets.EMAIL_TO }}
+  EMAIL_CC: ${{ secrets.EMAIL_CC }}
