@@ -14,7 +14,7 @@ from google.oauth2.service_account import Credentials
 
 # --- CONFIGURAÇÕES ---
 URL_PLANILHA = "https://docs.google.com/spreadsheets/d/1x2qvUfaWLM0G2DoJdHovATSoypwL_h-4lmgnqaGRWlM/edit?usp=sharing"
-NOME_ABA_MARCAS = "Lista_Marca"
+NOME_ABA_MARCAS = "Lista_Marcas"
 URL_RPI = "https://revistas.inpi.gov.br/rpi/"
 LIMIAR_SIMILARIDADE = 0.72
 
