@@ -142,4 +142,20 @@ aba_historico.append_row([
 if linhas_alertas:
     aba_alertas.append_rows(linhas_alertas)
 
+import os
+import requests
+
+webhook_url = os.environ.get("SHEETS_WEBHOOK_URL")
+if webhook_url:
+    resp = requests.post(
+        webhook_url,
+        json={
+            "rpi": rpi_numero,  # ou a variável da edição processada
+            "to": os.environ.get("EMAIL_TO", "fernando@digitalmediaacademy.org"),
+            "cc": os.environ.get("EMAIL_CC", "anudelman@digitalmediaacademy.org"),
+        },
+        timeout=30,
+    )
+    resp.raise_for_status()
+
 print(f"Concluído: {codigo_rpi} | Próprias: {qtd_proprias} | Ofensores: {qtd_ofensores}")
